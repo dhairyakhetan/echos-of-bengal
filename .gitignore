@@ -1,0 +1,5 @@
+out/
+node_modules/
+*.png
+ph.jpg
+shot.py
