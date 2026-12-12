@@ -201,10 +201,11 @@ details p{margin:.5rem 0 0 2.5rem}
 
 @media (max-width:900px){
   .bar{height:4rem;gap:1rem}
-  .menu-btn{display:grid;place-content:center;gap:6px;width:2.75rem;height:2.75rem;margin-left:auto;margin-right:-.5rem;border:0;border-radius:10px;background:none;cursor:pointer}
-  .menu-btn span:not(.sr){display:block;width:20px;height:1.5px;border-radius:1px;background:var(--text);transition:transform .2s var(--ease)}
-  .top.open .menu-btn span:nth-child(1){transform:translateY(3.75px) rotate(45deg)}
-  .top.open .menu-btn span:nth-child(2){transform:translateY(-3.75px) rotate(-45deg)}
+  .menu-btn{display:grid;place-content:center;justify-items:start;gap:7px;width:2.75rem;height:2.75rem;margin-left:auto;margin-right:-.5rem;border:0;border-radius:10px;background:none;cursor:pointer}
+  .menu-btn span:not(.sr){display:block;width:20px;height:1.75px;border-radius:1px;background:var(--text);transition:transform .2s var(--ease),width .2s var(--ease)}
+  .menu-btn span:nth-child(2){width:12px}
+  .top.open .menu-btn span:nth-child(1){transform:translateY(4.25px) rotate(45deg)}
+  .top.open .menu-btn span:nth-child(2){width:20px;transform:translateY(-4.25px) rotate(-45deg)}
   .top nav{margin:0;position:absolute;left:0;right:0;top:100%;max-height:calc(100svh - 4rem);overflow-y:auto;height:calc(100svh - 4rem);padding:.5rem 1rem 2rem;background:var(--deep);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s}
   .top.open{background:var(--deep);border-color:var(--line)}
   .top.open nav{opacity:1;visibility:visible;transform:none}
