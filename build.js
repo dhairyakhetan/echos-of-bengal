@@ -7,7 +7,8 @@ const IMG = {
 const UPDATED = '11 December 2026';
 const lotus = `<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M32 4q-14 17 0 36q14-19 0-36z"/><path pathLength="1" d="M25 15Q14 14 13 12q0 24 19 28"/><path pathLength="1" d="M39 15q11-1 12-3q0 24-19 28"/><path pathLength="1" d="M13 24H3q7 18 29 16"/><path pathLength="1" d="M51 24h10q-7 18-29 16"/></svg>`;
 
-const menu = [['/', 'Home'], ['/kabigan', 'Kabigan'], ['/khamak', 'Khamak'], ['/kalighat', 'Kalighat'], ['/chhau', 'Chhau'], ['/connections', 'Connections'], ['/stories', 'Stories'], ['/timeline', 'Timeline'], ['/about', 'About'], ['/credits', 'Credits']];
+const menu = [['/', 'Home'], ['/connections', 'Connections'], ['/stories', 'Stories'], ['/timeline', 'Timeline'], ['/about', 'About'], ['/credits', 'Credits']];
+const tradMenu = [['/kabigan', 'Kabigan', 'The voice'], ['/khamak', 'Khamak', 'The sound'], ['/kalighat', 'Kalighat painting', 'The image'], ['/chhau', 'Purulia Chhau masks', 'The face']];
 const c = (...n) => `<sup>${n.map(x => `<a href="/credits#s${x}" aria-label="Source ${x}">${x}</a>`).join('')}</sup>`;
 
 const head = (title, desc) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,8 +20,18 @@ const head = (title, desc) => `<!doctype html><html lang="en"><head><meta charse
 <script>try{if(sessionStorage.seen)document.documentElement.classList.add('seen');sessionStorage.seen=1}catch(e){}</script></head><body>
 <div class="loader" aria-hidden="true">${lotus}</div>`;
 
-const header = (on) => `<header class="top"><div class="bar"><a class="brand" href="/">${lotus}<span>Echoes of Bengal</span></a>
-<nav aria-label="Main"><ul>${menu.map(([h, t]) => `<li><a href="${h}"${h === on ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav></div></header>`;
+// Layout copied from the Wix nav (full-width bar, logo left, links right, sticky, 78px), then tidied:
+// the four traditions sit under one "Traditions" menu, the current page is marked, and phones get a menu button.
+const link = (h, t, on) => `<li><a href="${h}"${h === on ? ' aria-current="page"' : ''}>${t}</a></li>`;
+const header = (on) => {
+  const inTrad = tradMenu.some(([h]) => h === on);
+  const trad = `<li class="dd${inTrad ? ' on' : ''}"><button type="button" aria-expanded="false" aria-controls="dd-trad">Traditions<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<ul id="dd-trad" class="ddm">${tradMenu.map(([h, t, r]) => `<li><a href="${h}"${h === on ? ' aria-current="page"' : ''}><b>${t}</b><span>${r}</span></a></li>`).join('')}</ul></li>`;
+  return `<header class="top"><div class="bar"><a class="brand" href="/" aria-label="Echoes of Bengal, home">${lotus}<span>Echoes of Bengal</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-main"><span></span><span></span><span class="sr">Menu</span></button>
+<nav id="nav-main" aria-label="Main"><ul>${link('/', 'Home', on)}${trad}${menu.slice(1).map(([h, t]) => link(h, t, on)).join('')}</ul></nav></div></header>
+<script>(function(){var t=document.querySelector('.top'),m=t.querySelector('.menu-btn'),d=t.querySelector('.dd button');function set(b,o){b.setAttribute('aria-expanded',o);}m.onclick=function(){var o=m.getAttribute('aria-expanded')!=='true';set(m,o);t.classList.toggle('open',o)};d.onclick=function(){set(d,d.getAttribute('aria-expanded')!=='true')};document.addEventListener('click',function(e){if(!e.target.closest('.dd'))set(d,false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(d,false);set(m,false);t.classList.remove('open')}});addEventListener('scroll',function(){t.classList.toggle('scrolled',scrollY>8)},{passive:true})})()</script>`;
+};
 
 const footer = `<footer class="foot"><div class="wrap">
 <div class="fgrid">
